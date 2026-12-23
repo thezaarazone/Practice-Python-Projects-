@@ -1,9 +1,13 @@
-
 import pandas as pd
 
 def calculate_demographic_data(print_data=True):
 
-    df = pd.read_csv("adult.data.csv")
+    df = pd.read_csv("adult.data.csv", header=None, skipinitialspace=True, names=[
+        "age", "workclass", "fnlwgt", "education", "education-num",
+        "marital-status", "occupation", "relationship", "race", "sex",
+        "capital-gain", "capital-loss", "hours-per-week",
+        "native-country", "salary"
+    ])
 
     race_count = df["race"].value_counts()
 
@@ -27,15 +31,17 @@ def calculate_demographic_data(print_data=True):
 
     country_total = df["native-country"].value_counts()
 
-    highest_earning_country = ((country_rich / country_total) * 100).idxmax()
+    country_percentage = (country_rich / country_total) * 100
 
-    highest_earning_country_percentage = round(
-        ((country_rich / country_total) * 100).max(), 1
-    )
+    highest_earning_country = country_percentage.idxmax()
+
+    highest_earning_country_percentage = round(country_percentage.max(), 1)
 
     india = df[(df["native-country"] == "India") & (df["salary"] == ">50K")]
+    print(india.head())
+    print(india.shape)
 
-    top_IN_occupation = india["occupation"].value_counts().idxmax()
+    top_IN_occupation = india["occupation"].value_counts().index[0]
 
     return {
         "race_count": race_count,
